@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git Changelog Generator SaaS</title>
+  <style>
+    body {font-family: Arial, sans-serif; max-width: 800px; margin: auto; padding: 2rem;}
+    .container {display: flex; flex-direction: column; gap: 1rem;}
+    textarea {width: 100%; height: 150px;}
+    button {padding: 0.5rem 1rem; font-size: 1rem;}
+    .result {white-space: pre-wrap; background:#f4f4f4; padding:1rem; border:1px solid #ddd;}
+  </style>
+</head>
+<body>
+  <h1>Git Changelog Generator</h1>
+  <div class="container">
+    <p>Enter a public GitHub repository URL (e.g., <code>https://github.com/user/repo</code>) to generate a changelog.</p>
+    <input id="repo" type="text" placeholder="GitHub repo URL" />
+    <button id="generate">Generate Changelog</button>
+    <div id="output" class="result"></div>
+    <hr/>
+    <h2>Premium Plan</h2>
+    <p>Free tier is limited to 5 requests per day. Upgrade for unlimited usage.</p>
+    <a href="https://paypal.me/buidangvinhquang" target="_blank"><button>Pay $5 via PayPal</button></a>
+    <a href="https://www.skrill.com/en/" target="_blank"><button>Pay $5 via Skrill</button></a>
+    <p>After payment, email us the transaction ID to receive a premium API key.</p>
+  </div>
+  <script>
+    const btn = document.getElementById('generate');
+    const output = document.getElementById('output');
+    btn.onclick = async () => {
+      const repoUrl = document.getElementById('repo').value.trim();
+      if (!repoUrl) {output.textContent='Please enter a repo URL.';return;}
+      const apiKey = 'free_key'; // placeholder; premium users replace with their key.
+      try {
+        const resp = await fetch('https://api.example.com/generate_changelog', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json','x-api-key': apiKey},
+          body: JSON.stringify({repo_url: repoUrl})
+        });
+        const data = await resp.json();
+        if (resp.ok) {
+          output.textContent = data.changelog || JSON.stringify(data);
+        } else {
+          output.textContent = 'Error: ' + (data.error || resp.status);
+        }
+      } catch (e) {
+        output.textContent = 'Network error: ' + e;
+      }
+    };
+  </script>
+</body>
+</html>
